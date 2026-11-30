@@ -1,6 +1,4 @@
-﻿
-
-using ShopTARpe25.Core.Dto;
+﻿using ShopTARpe25.Core.Dto;
 using ShopTARpe25.Core.ServiceInterface;
 
 namespace ShopTARpe25.RealEstateTest
@@ -166,6 +164,37 @@ namespace ShopTARpe25.RealEstateTest
             Assert.NotEqual(createRealEstate.Address, result.Address);
         }
 
+        [Fact]
+        public async Task ShouldCreateData_CreateRealEstateWithNegativeArea_WhenAreaIsNegative()
+        {
+            // Arrange
+            RealEstateDto dto = MockNegativeRealEstateAreaData();
+
+            //Act
+            var NegativeArea = await Svc<IRealEstateServices>().Create(dto);
+
+            //Assert
+            //kontrollime, et kas loodude kinnsvara objekt aksepteerib negatiivset pindala
+            Assert.NotNull(NegativeArea);
+        }
+
+        //test kontrollib, et kas RealEstate kustutamisel kaob ankeet süsteemist
+        //tuleb kasutada Assertis Equal ja NULL
+        [Fact]
+        public async Task Should_RemoveRealEstateDromDatabase_WhenDelete()
+        {
+            //arrange
+            RealEstateDto dto = MockRealEstateData();
+
+            //act
+            var addRealEstate = await Svc<IRealEstateServices>().Create(dto);
+            var deleteRealEstate = await Svc<IRealEstateServices>().Delete((Guid)addRealEstate.Id);
+            var getRealEstate = await Svc<IRealEstateServices>().DetailsAsync((Guid)addRealEstate.Id);
+
+            //assert
+            Assert.Equal(addRealEstate.Id, deleteRealEstate.Id);
+            Assert.Null(getRealEstate);
+        }
 
         private RealEstateDto MockRealEstateData()
         {
@@ -219,5 +248,17 @@ namespace ShopTARpe25.RealEstateTest
             };
         }
 
+        private RealEstateDto MockNegativeRealEstateAreaData()
+        {
+            return new RealEstateDto
+            {
+                Area = -10,
+                Address = "Negative location",
+                RoomNumber = 8,
+                BuildingType = "Negative",
+                CreatedAt = DateTime.UtcNow,
+                ModifiedAt = DateTime.UtcNow,
+            };
+        }
     }
 }

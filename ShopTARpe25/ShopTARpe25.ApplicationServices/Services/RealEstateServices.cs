@@ -21,6 +21,7 @@ namespace ShopTARpe25.ApplicationServices.Services
             _fileServices = fileServices;
         }
 
+        //lubab sisestada negatiivset Area numbrit, aga me ei taha seda
         public async Task<RealEstate> Create(RealEstateDto dto)
         {
             RealEstate domain = new();
@@ -34,7 +35,6 @@ namespace ShopTARpe25.ApplicationServices.Services
             domain.ModifiedAt = DateTime.Now;
 
             //kui ankeedis on pildid, siis kutsu faili salvestamine välja
-            
             if (dto.Files != null)
             {
                 _fileServices.UploadFilesToDatabase(dto, domain);

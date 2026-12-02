@@ -196,6 +196,61 @@ namespace ShopTARpe25.RealEstateTest
             Assert.Null(getRealEstate);
         }
 
+        //test kontrollib, et RealEstate RoomNumber'i uuendamisel muutuks see DB's ära
+        [Fact]
+        public async Task Should_UpdateRealEstateRoomNumber_WhenUpdateNr()
+        {
+            //arrange
+            RealEstateDto dto = MockRealEstateData();
+            var createRealEstate = await Svc<IRealEstateServices>().Create(dto);
+
+            //loo täiesti uus DTO uuendamiseks, kus tracking viga ei teki
+            RealEstateDto updateDto = MockRealEstateDataUpdate();
+            //uuendame ainult RoomNumber muutujat
+
+            //act
+            updateDto.RoomNumber = 10;
+            //kasutame Create'i, et vältida viga
+            var result = await Svc<IRealEstateServices>().Update(updateDto);
+
+            //assert
+            Assert.Equal(10, result.RoomNumber);
+            Assert.NotEqual(createRealEstate.RoomNumber, result.RoomNumber);
+        }
+
+        //kontrollime, kas ModifiedAt muutub peale uuendamist
+        [Fact]
+        public async Task ShouldUpdateModifiedAt_WhenUpdateData()
+        {
+            //arrange
+            //lühem viis kuidas arrange teha
+            var create = await Svc<IRealEstateServices>().Create(MockRealEstateData());
+
+            //act
+            var update = await Svc<IRealEstateServices>().Update(MockRealEstateData2());
+
+            //assert
+            Assert.NotEqual(create.ModifiedAt, update.ModifiedAt);
+        }
+
+        [Fact]
+        public async Task Should_TestRealEstate_WhenTest()
+        {
+            //arrange
+            var create = await Svc<IRealEstateServices>().Create(MockRealEstateData());
+
+            //act
+            var update = await Svc<IRealEstateServices>().Update(MockRealEstateData2());
+
+            //assert
+            Assert.NotNull(create);
+            Assert.Null();
+            Assert.Equal();
+            Assert.NotEqual();
+            Assert.ThrowsAsync();
+            Assert.InRange();
+        }
+
         private RealEstateDto MockRealEstateData()
         {
             return new RealEstateDto

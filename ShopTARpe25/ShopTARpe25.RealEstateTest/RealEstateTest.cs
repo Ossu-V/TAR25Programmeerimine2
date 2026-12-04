@@ -240,16 +240,17 @@ namespace ShopTARpe25.RealEstateTest
             var create = await Svc<IRealEstateServices>().Create(MockRealEstateData());
 
             //act
-            var update = await Svc<IRealEstateServices>().Update(MockRealEstateData2());
+            var update = await Svc<IRealEstateServices>().Update(MockRealEstateDataUpdate());
 
             //assert
             Assert.NotNull(create);
-            Assert.Null();
-            Assert.Equal();
-            Assert.NotEqual();
-            Assert.ThrowsAsync();
-            Assert.InRange();
+            Assert.NotNull(update);
+            Assert.Equal("Woodland", update.Address);
+            Assert.NotEqual(create.Address, update.Address);
+            await Assert.ThrowsAsync<NullReferenceException>(() => Svc<IRealEstateServices>().Update(null));
+            Assert.InRange((double)update.Area, 10, 500);
         }
+
 
         private RealEstateDto MockRealEstateData()
         {

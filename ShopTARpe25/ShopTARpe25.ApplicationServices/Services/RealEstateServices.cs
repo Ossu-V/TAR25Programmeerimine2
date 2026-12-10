@@ -25,6 +25,8 @@ namespace ShopTARpe25.ApplicationServices.Services
         public async Task<RealEstate> Create(RealEstateDto dto)
         {
             RealEstate domain = new();
+            //var domain = await _context.RealEstates
+                //.FirstOrDefaultAsync(x => x.Id == dto.Id);
 
             domain.Id = Guid.NewGuid();
             domain.Area = dto.Area;
@@ -57,25 +59,27 @@ namespace ShopTARpe25.ApplicationServices.Services
 
         public async Task<RealEstate> Update(RealEstateDto dto)
         {
-            RealEstate realestate = new();
+            RealEstate domain = new();
+            //var domain = await _context.RealEstates
+                //.FirstOrDefaultAsync(x => x.Id == dto.Id);
 
-            realestate.Id = dto.Id;
-            realestate.Area = dto.Area;
-            realestate.Address = dto.Address;
-            realestate.RoomNumber = dto.RoomNumber;
-            realestate.BuildingType = dto.BuildingType;
-            realestate.CreatedAt = dto.CreatedAt;
-            realestate.ModifiedAt = DateTime.Now;
+            domain.Id = dto.Id;
+            domain.Area = dto.Area;
+            domain.Address = dto.Address;
+            domain.RoomNumber = dto.RoomNumber;
+            domain.BuildingType = dto.BuildingType;
+            domain.CreatedAt = dto.CreatedAt;
+            domain.ModifiedAt = DateTime.Now;
 
             if (dto.Files != null)
             {
-                _fileServices.UploadFilesToDatabase(dto, realestate);
+                _fileServices.UploadFilesToDatabase(dto, domain);
             }
 
-            _context.RealEstates.Update(realestate);
+            _context.RealEstates.Update(domain);
             await _context.SaveChangesAsync();
 
-            return realestate;
+            return domain;
         }
 
         public async Task<RealEstate> Delete(Guid id)

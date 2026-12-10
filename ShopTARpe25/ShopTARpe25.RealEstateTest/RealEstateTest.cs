@@ -466,6 +466,85 @@ namespace ShopTARpe25.RealEstateTest
             Assert.Equal(roomNumber, deleted.RoomNumber);
         }
 
+        //Theory
+        //See loob kinnisvara, leiab selle, uuendab välju, kontrollib muutunud väärtusi
+        //ja kustutab objekti
+        [Theory]
+        [InlineData("Tallinn", "Pärnu", 2, 4, 65.5, 120.0)]
+        [InlineData("Tartu", "Viljandi", 3, 5, 80.0, 145.5)]
+        [InlineData("Rakvere", "Haapsalu", 1, 2, 45.0, 70.0)]
+        public async Task Should_CreateFindUpdateDeleteRealEstate(
+            string ogAddress,
+            string updateAddress,
+            int ogRoomNumber,
+            int updateRoomNumber,
+            double ogArea,
+            double updateArea)
+        {
+            //Arrange
+            var dto = new RealEstateDto
+            {
+                Area = ogArea,
+                RoomNumber = ogRoomNumber,
+                Address = ogAddress,
+                BuildingType = "House"
+            };
+
+            //Act, loo ja leia objekt
+            var created = await Svc<IRealEstateServices>().Create(dto);
+            var found = await Svc<IRealEstateServices>().DetailsAsync((Guid)created.Id);
+
+            var updateDto = new RealEstateDto
+            {
+                Id = created.Id,
+                Area = updateArea,
+                RoomNumber = updateRoomNumber,
+                Address = updateAddress,
+                BuildingType = "House",
+                CreatedAt = created.CreatedAt
+            };
+
+            //uuendamine ja uue objekti leidmine
+            var update = await Svc<IRealEstateServices>().Update(updateDto);
+            var foundAfterUpdate = await Svc<IRealEstateServices>().DetailsAsync((Guid)update.Id);
+
+            var delete = await Svc<IRealEstateServices>().Delete((Guid)created.Id);
+            var foundAfterDelete = await Svc<IRealEstateServices>().DetailsAsync((Guid)created.Id);
+
+            //Assert
+            //Loomine ja leidmine 6
+            Assert.NotNull(created);
+            Assert.NotNull(found);
+            Assert.Equal(created.Id, found.Id);
+            Assert.Equal(ogAddress, found.Address);
+            Assert.Equal(ogRoomNumber, found.RoomNumber);
+            Assert.Equal(ogArea, found.Area);
+
+            //Uuendamine 8 
+            Assert.NotNull(update);
+            Assert.Equal(created.Id, update.Id);
+
+            Assert.NotEqual(ogAddress, update.Address);
+            Assert.Equal(updateAddress, update.Address);
+
+            Assert.NotEqual(ogRoomNumber, update.RoomNumber);
+            Assert.Equal(updateRoomNumber, update.RoomNumber);
+
+            Assert.NotEqual(ogArea, update.Area);
+            Assert.InRange(update.RoomNumber, 1, 20);
+
+            //Uuesti D-st lugemine 4
+            Assert.NotNull(foundAfterDelete);
+            Assert.Equal(updateAddress, foundAfterDelete.Address);
+            Assert.Equal(updateRoomNumber, foundAfterDelete.RoomNumber);
+            Assert.Equal(updateArea, foundAfterDelete.Area);
+
+            //Kustutamine DB-st 3 
+            Assert.NotNull(delete);
+            Assert.Equal(created.Id, delete.Id);
+            Assert. Null(foundAfterDelete);
+        }
+
         private RealEstateDto MockRealEstateData()
         {
             return new RealEstateDto

@@ -1,5 +1,9 @@
 <Solution>
+<<<<<<< HEAD
   <Project Path="LibaryTest/LibaryTest.csproj" Id="cd1a203f-e203-46c2-8e5d-aa53db970efc" />
+=======
+  <Project Path="LibaryTest/ShopTARpe25.LibaryTest.csproj" Id="0b9e359d-89a9-419a-84b0-6bcaf6e66889" />
+>>>>>>> d1eaad466b8ff78c7fb0f94c5c9200a6a4b6ee4e
   <Project Path="ShopTARpe25.ApplicationServices/ShopTARpe25.ApplicationServices.csproj" />
   <Project Path="ShopTARpe25.Core/ShopTARpe25.Core.csproj" />
   <Project Path="ShopTARpe25.Data/ShopTARpe25.Data.csproj" />

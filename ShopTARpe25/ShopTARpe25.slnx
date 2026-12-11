@@ -1,7 +1,5 @@
 <Solution>
-  <Project Path="LibaryTest/ShopTARpe25.LibaryTest.csproj" Id="0b9e359d-89a9-419a-84b0-6bcaf6e66889">
-    <Build Solution="Debug|*" Project="false" />
-  </Project>
+  <Project Path="LibaryTest/ShopTARpe25.LibaryTest.csproj" Id="0b9e359d-89a9-419a-84b0-6bcaf6e66889" />
   <Project Path="ShopTARpe25.ApplicationServices/ShopTARpe25.ApplicationServices.csproj" />
   <Project Path="ShopTARpe25.Core/ShopTARpe25.Core.csproj" />
   <Project Path="ShopTARpe25.Data/ShopTARpe25.Data.csproj" />

@@ -18,6 +18,8 @@
   <ItemGroup>
     <ProjectReference Include="..\ShopTARpe25.ApplicationServices\ShopTARpe25.ApplicationServices.csproj" />
     <ProjectReference Include="..\ShopTARpe25.Core\ShopTARpe25.Core.csproj" />
+    <ProjectReference Include="..\ShopTARpe25.Data\ShopTARpe25.Data.csproj" />
+    <ProjectReference Include="..\ShopTARpe25\ShopTARpe25.csproj" />
   </ItemGroup>
 
   <ItemGroup>

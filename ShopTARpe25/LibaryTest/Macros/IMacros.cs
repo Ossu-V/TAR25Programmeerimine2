@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace LibaryTest.Macros
+namespace ShopTARpe25.LibaryTest.Macros
 {
     public class IMacros
     {
